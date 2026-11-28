@@ -1275,7 +1275,7 @@
 
           {/* Popup con: Chỉnh sửa thông tin ảnh (Trang 38, 41, 44 PDF) */}
           {editingIdx !== null && list[editingIdx] && (
-            <div className="fixed inset-0 z-60 bg-black/50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-[70] bg-black/50 flex items-center justify-center p-4">
               <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
                   <h4 className="font-bold text-sm text-gray-900">Chỉnh sửa thông tin ảnh</h4>
@@ -1315,7 +1315,7 @@
 
           {/* Popup con: Cài đặt sự kiện nhấp chuột (Trang 33, 35, 39 PDF) */}
           {eventIdx !== null && list[eventIdx] && (
-            <div className="fixed inset-0 z-60 bg-black/50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-[70] bg-black/50 flex items-center justify-center p-4">
               <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
                   <h4 className="font-bold text-sm text-gray-900">Cài đặt sự kiện nhấp chuột</h4>
@@ -1778,11 +1778,14 @@
         }
         const daysLeft = Math.floor(displaySec / 86400);
         const { h, m, sec } = formatTime(displaySec % 86400);
+        const tabGridClass = visibleTabs.length >= 4 ? 'grid-cols-4' : visibleTabs.length === 3 ? 'grid-cols-3' : visibleTabs.length === 2 ? 'grid-cols-2' : 'grid-cols-1';
+        const bannerLayoutCount = Math.min(3, Math.max(1, Number(content.bannerLayout) || 2));
+        const bannerGridClass = isMobile ? 'grid-cols-1' : bannerLayoutCount === 3 ? 'grid-cols-3' : bannerLayoutCount === 2 ? 'grid-cols-2' : 'grid-cols-1';
 
         return (
           <div id={block.componentCode} style={wrapperStyle}>
             <div style={{ backgroundColor: style.bgColor || '#1230B0', borderRadius: `${style.borderRadius ?? 12}px` }} className="overflow-hidden shadow-md">
-              <div className={`grid grid-cols-${Math.min(4, Math.max(1, visibleTabs.length))} bg-white/95`}>
+              <div className={`grid ${tabGridClass} bg-white/95`}>
                 {visibleTabs.map((tab, idx) => {
                   const active = idx === safeIdx;
                   return (
@@ -1829,8 +1832,8 @@
                 </div>
 
                 {content.banners && content.banners.length > 0 && (
-                  <div className={`grid ${isMobile ? 'grid-cols-1' : `grid-cols-${Math.min(3, content.bannerLayout || 2)}`} gap-3 mb-3`}>
-                    {content.banners.slice(0, content.bannerLayout || 2).map((bImg, i) => (
+                  <div className={`grid ${bannerGridClass} gap-3 mb-3`}>
+                    {content.banners.slice(0, bannerLayoutCount).map((bImg, i) => (
                       <img key={i} src={bImg} alt="Flash banner" className="w-full h-24 object-cover rounded-lg" />
                     ))}
                   </div>
@@ -1851,7 +1854,7 @@
           <div className="bg-white rounded-xl p-3 border border-gray-100 shadow-2xs">
             <div className="flex items-center justify-between mb-2.5">
               <h4 style={{ color: style.titleColor || '#1b1d29' }} className="text-xs md:text-sm font-extrabold uppercase truncate">
-                {halfData.title}
+                {halfData?.title || ''}
               </h4>
               <span style={{ color: style.viewAllColor || '#2563eb' }} className="text-[11px] font-semibold shrink-0 cursor-pointer">
                 Xem tất cả &gt;
@@ -1859,10 +1862,10 @@
             </div>
             <div className="grid grid-cols-12 gap-2">
               <div className="col-span-5">
-                <img src={halfData.mainBanner} alt="Banner chính" className="w-full h-full max-h-[260px] object-cover rounded-lg" />
+                <img src={halfData?.mainBanner} alt="Banner chính" className="w-full h-full max-h-[260px] object-cover rounded-lg" />
               </div>
               <div className="col-span-7 grid grid-cols-2 gap-2">
-                {(halfData.subBanners || []).map((sb, i) => (
+                {(halfData?.subBanners || []).map((sb, i) => (
                   <div key={i} className="border border-gray-100 rounded-lg p-1.5 text-center hover:shadow-xs transition">
                     <div className="text-[11px] font-bold text-gray-800 truncate">{sb.title}</div>
                     <div className="text-[10px] text-gray-400 truncate mb-1">{sb.desc}</div>
@@ -2134,11 +2137,20 @@
       // 16. BỐ CỤC CỘT (1 CỘT / 2 CỘT / 3 CỘT / 4 CỘT)
       if (['LAYOUT_1_COL', 'LAYOUT_2_COL', 'LAYOUT_3_COL', 'LAYOUT_4_COL'].includes(type)) {
         const cols = content.columns || [];
+        const colGridClass = isMobile
+          ? 'grid-cols-1'
+          : cols.length === 4
+          ? 'grid-cols-4'
+          : cols.length === 3
+          ? 'grid-cols-3'
+          : cols.length === 2
+          ? 'grid-cols-2'
+          : 'grid-cols-1';
         return (
           <div id={block.componentCode} style={wrapperStyle}>
             <div
               style={{ gap: `${content.gap ?? 12}px` }}
-              className={`grid ${isMobile ? 'grid-cols-1' : `grid-cols-${cols.length || 2}`}`}
+              className={`grid ${colGridClass}`}
             >
               {cols.map((col, idx) => (
                 <div key={col.id || idx} className="rounded-xl overflow-hidden shadow-2xs bg-white border border-gray-100">
@@ -2187,13 +2199,14 @@
         const currentTab = tabs[activeTabIdx % Math.max(1, tabs.length)] || { category: 'fmcg' };
         const products = getProductsByCategory(currentTab.category);
         const { h, m, sec } = formatTime(countdownSec % 86400);
+        const cdbGridClass = tabs.length >= 4 ? 'grid-cols-4' : tabs.length === 3 ? 'grid-cols-3' : tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-1';
         return (
           <div id={block.componentCode} style={wrapperStyle}>
             <div style={{ backgroundColor: style.bgColor || '#0200BC', borderRadius: `${style.borderRadius ?? 12}px` }} className="overflow-hidden shadow-md">
               {content.topBanner && (
                 <img src={content.topBanner} alt="Top Flash Banner" className="w-full h-24 md:h-28 object-cover" />
               )}
-              <div className={`grid grid-cols-${Math.min(4, Math.max(1, tabs.length))} bg-white/95`}>
+              <div className={`grid ${cdbGridClass} bg-white/95`}>
                 {tabs.map((tab, idx) => {
                   const active = idx === activeTabIdx;
                   return (
@@ -2418,7 +2431,8 @@
       // 23. E_BROCHURE (Mục 2.17 - Cẩm nang mua sắm có gắn link sản phẩm)
       if (type === 'E_BROCHURE') {
         const pages = content.pages || [];
-        const curPage = pages[brochurePage % Math.max(1, pages.length)] || { img: '', hotspots: [] };
+        const totalPgs = Math.max(1, pages.length);
+        const curPage = pages[brochurePage % totalPgs] || { img: 'https://placehold.co/550x750?text=Chua+Co+Trang', hotspots: [] };
         return (
           <div id={block.componentCode} style={wrapperStyle}>
             <div style={cardBoxStyle} className="p-4 shadow-sm border border-gray-100">
@@ -2427,15 +2441,15 @@
                 <div className="flex items-center gap-2 text-xs">
                   <button
                     type="button"
-                    onClick={() => setBrochurePage((brochurePage - 1 + pages.length) % pages.length)}
+                    onClick={() => setBrochurePage((brochurePage - 1 + totalPgs) % totalPgs)}
                     className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200"
                   >
                     <i className="fa-solid fa-chevron-left"></i>
                   </button>
-                  <span className="font-semibold">Trang {(brochurePage % Math.max(1, pages.length)) + 1}/{pages.length}</span>
+                  <span className="font-semibold">Trang {(brochurePage % totalPgs) + 1}/{totalPgs}</span>
                   <button
                     type="button"
-                    onClick={() => setBrochurePage((brochurePage + 1) % pages.length)}
+                    onClick={() => setBrochurePage((brochurePage + 1) % totalPgs)}
                     className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200"
                   >
                     <i className="fa-solid fa-chevron-right"></i>
@@ -2479,8 +2493,21 @@
 
       // 25. GAME_FLIP (Mục V.2 - Game Lật hình / Lật lì xì)
       if (type === 'GAME_FLIP') {
-        const totalCards = (content.cols || 4) * (content.rows || 2);
+        const colNum = Math.min(6, Math.max(2, Number(content.cols) || 4));
+        const rowNum = Math.min(8, Math.max(1, Number(content.rows) || 2));
+        const totalCards = colNum * rowNum;
         const prizes = content.prizes || [];
+        const flipGridClass = isMobile
+          ? 'grid-cols-2'
+          : colNum === 6
+          ? 'grid-cols-6'
+          : colNum === 5
+          ? 'grid-cols-5'
+          : colNum === 4
+          ? 'grid-cols-4'
+          : colNum === 3
+          ? 'grid-cols-3'
+          : 'grid-cols-2';
         const handleFlip = (idx) => {
           if (isBuilder || flippedCards[idx]) return;
           const rand = Math.random() * 100;
@@ -2500,7 +2527,7 @@
               <h3 style={{ color: style.titleColor || '#fef08a' }} className="text-base md:text-lg font-extrabold uppercase">
                 🧧 {content.title}
               </h3>
-              <div className={`grid ${isMobile ? 'grid-cols-2' : `grid-cols-${Math.min(6, content.cols || 4)}`} gap-3 max-w-3xl mx-auto`}>
+              <div className={`grid ${flipGridClass} gap-3 max-w-3xl mx-auto`}>
                 {Array.from({ length: totalCards }).map((_, idx) => {
                   const opened = flippedCards[idx];
                   return (
@@ -2529,9 +2556,11 @@
 
       // 26. GAME_WHEEL (Mục V.3 - Vòng quay may mắn)
       if (type === 'GAME_WHEEL') {
-        const prizes = content.prizes || [];
+        const prizes = content.prizes && content.prizes.length > 0
+          ? content.prizes
+          : [{ id: 'def', name: 'Quà may mắn', rate: 100, color: '#ef4444' }];
         const spinWheel = () => {
-          if (isBuilder || isSpinning || prizes.length === 0) return;
+          if (isBuilder || isSpinning) return;
           setIsSpinning(true);
           const extraDeg = 1440 + Math.floor(Math.random() * 360);
           const nextAngle = wheelAngle + extraDeg;
@@ -4776,7 +4805,7 @@
             </div>
 
             {toastMsg && (
-              <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl">
+              <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl">
                 {toastMsg}
               </div>
             )}
@@ -5779,7 +5808,7 @@
 
           {/* Toast thông báo */}
           {toastMsg && (
-            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl">
+            <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl">
               {toastMsg}
             </div>
           )}
