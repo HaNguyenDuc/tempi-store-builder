@@ -2803,26 +2803,28 @@
 
           {/* Sticky Banner 2 bên lề (Mục II.2.10 & 2.13) */}
           {showStickyNow && (
-            <>
-              <a
-                href={stickyBanner.leftUrl || '#'}
-                onClick={(e) => { if (isBuilder) e.preventDefault(); }}
-                title={stickyBanner.leftAlt || 'Left Sticky Banner'}
-                className="fixed left-3 top-36 z-20 hidden xl:block shadow-lg hover:scale-105 transition"
-                style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
-              >
-                <img src={stickyBanner.leftImage} alt={stickyBanner.leftAlt || 'Left Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
-              </a>
-              <a
-                href={stickyBanner.rightUrl || '#'}
-                onClick={(e) => { if (isBuilder) e.preventDefault(); }}
-                title={stickyBanner.rightAlt || 'Right Sticky Banner'}
-                className="fixed right-3 top-36 z-20 hidden xl:block shadow-lg hover:scale-105 transition"
-                style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
-              >
-                <img src={stickyBanner.rightImage} alt={stickyBanner.rightAlt || 'Right Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
-              </a>
-            </>
+            <div className="sticky top-36 z-20 hidden xl:block pointer-events-none h-0">
+              <div className="max-w-[1520px] mx-auto relative flex justify-between px-2">
+                <a
+                  href={stickyBanner.leftUrl || '#'}
+                  onClick={(e) => { if (isBuilder) e.preventDefault(); }}
+                  title={stickyBanner.leftAlt || 'Left Sticky Banner'}
+                  className="pointer-events-auto shadow-lg hover:scale-105 transition block shrink-0"
+                  style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
+                >
+                  <img src={stickyBanner.leftImage} alt={stickyBanner.leftAlt || 'Left Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
+                </a>
+                <a
+                  href={stickyBanner.rightUrl || '#'}
+                  onClick={(e) => { if (isBuilder) e.preventDefault(); }}
+                  title={stickyBanner.rightAlt || 'Right Sticky Banner'}
+                  className="pointer-events-auto shadow-lg hover:scale-105 transition block shrink-0"
+                  style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
+                >
+                  <img src={stickyBanner.rightImage} alt={stickyBanner.rightAlt || 'Right Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
+                </a>
+              </div>
+            </div>
           )}
 
           {/* Danh sách Blocks */}
