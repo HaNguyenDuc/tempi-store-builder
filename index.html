@@ -84,6 +84,53 @@
     const FB_URL_KEY = 'tempi_firebase_url';
     const CHANNEL_NAME = 'tempi_realtime_channel';
 
+    // Chuẩn hóa mã màu về dạng #rrggbb (6 ký tự) để input type="color" không bao giờ bị crash
+    function normalizeHexColor(val, fallback = '#ffffff') {
+      if (!val || typeof val !== 'string') return fallback;
+      const clean = val.trim();
+      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) return clean;
+      if (/^#[0-9A-Fa-f]{8}$/.test(clean)) return clean.slice(0, 7);
+      if (/^#[0-9A-Fa-f]{3}$/.test(clean)) {
+        return '#' + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3];
+      }
+      return fallback;
+    }
+
+    // ErrorBoundary bảo vệ giao diện khỏi màn hình trắng
+    class AppErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, errorMsg: '' };
+      }
+      static getDerivedStateFromError(error) {
+        return { hasError: true, errorMsg: error?.message || 'Lỗi hiển thị giao diện' };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="h-screen flex items-center justify-center bg-gray-100 p-6">
+              <div className="bg-white rounded-2xl shadow-xl p-6 max-w-md text-center space-y-4">
+                <div className="text-4xl">⚠️</div>
+                <h2 className="text-base font-bold text-gray-900">Đã phát hiện xung đột dữ liệu hiển thị</h2>
+                <p className="text-xs text-gray-500">{this.state.errorMsg}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    window.location.reload();
+                  }}
+                  className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+                >
+                  Khôi phục dữ liệu mặc định & Tải lại
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
     // Tự động nén ảnh khi người dùng import từ máy tính để đồng bộ Firebase & localStorage siêu mượt
     function compressImageFile(file, maxWidth = 1280, quality = 0.8) {
       return new Promise((resolve, reject) => {
@@ -2281,12 +2328,28 @@
 
       if (!block) return null;
 
+      const safeContent = block.content || {};
+      const style = {
+        titleColor: '#1b1d29',
+        viewAllColor: '#2563eb',
+        activeTabColor: '#009688',
+        bgMode: 'color',
+        bgColor: '#ffffff',
+        bgImage: '',
+        overlayOpacity: 0,
+        borderRadius: 12,
+        marginTop: 0,
+        marginBottom: 16,
+        paddingX: 0,
+        ...(block.style || {})
+      };
+
       const updateContent = (patch) => {
-        onChangeBlock({ ...block, content: { ...block.content, ...patch } });
+        onChangeBlock({ ...block, content: { ...safeContent, ...patch } });
       };
 
       const updateStyle = (patch) => {
-        onChangeBlock({ ...block, style: { ...block.style, ...patch } });
+        onChangeBlock({ ...block, style: { ...style, ...patch } });
       };
 
       return (
@@ -2328,23 +2391,23 @@
             {/* TAB NỘI DUNG */}
             {activeTab === 'content' && (
               <>
-                {'title' in block.content && (
+                {'title' in safeContent && (
                   <div>
                     <label className="block font-semibold text-gray-700 mb-1">Tiêu đề khối</label>
                     <input
                       type="text"
-                      value={block.content.title || ''}
+                      value={safeContent.title || ''}
                       onChange={(e) => updateContent({ title: e.target.value })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 outline-none"
                     />
                   </div>
                 )}
 
-                {'category' in block.content && (
+                {'category' in safeContent && (
                   <div>
                     <label className="block font-semibold text-gray-700 mb-1">Danh sách sản phẩm (/c/)</label>
                     <select
-                      value={block.content.category}
+                      value={safeContent.category || 'laptop'}
                       onChange={(e) => updateContent({ category: e.target.value })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white outline-none"
                     >
@@ -2356,12 +2419,12 @@
                   </div>
                 )}
 
-                {'viewAllUrl' in block.content && (
+                {'viewAllUrl' in safeContent && (
                   <div>
                     <label className="block font-semibold text-gray-700 mb-1">Xem tất cả</label>
                     <input
                       type="text"
-                      value={block.content.viewAllUrl || ''}
+                      value={safeContent.viewAllUrl || ''}
                       onChange={(e) => updateContent({ viewAllUrl: e.target.value })}
                       placeholder="Nhập url hoặc slug"
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 outline-none"
@@ -2382,12 +2445,12 @@
                         onClick={() => setImgModalConfig({
                           title: 'Banner trượt (Hero Banner)',
                           recommendedSize: '1920 x 566 px',
-                          items: block.content.slides || [],
+                          items: safeContent.slides || [],
                           onSave: (nextList) => updateContent({ slides: nextList })
                         })}
                         className="text-indigo-600 font-bold hover:underline cursor-pointer"
                       >
-                        Cấu hình ({(block.content.slides || []).length})
+                        Cấu hình ({(safeContent.slides || []).length})
                       </button>
                     </div>
 
@@ -2402,12 +2465,12 @@
                           title: 'Banner phải (Tối đa 2)',
                           recommendedSize: '300 x 330 px',
                           maxItems: 2,
-                          items: block.content.rightBanners || [],
+                          items: safeContent.rightBanners || [],
                           onSave: (nextList) => updateContent({ rightBanners: nextList })
                         })}
                         className="text-indigo-600 font-bold hover:underline cursor-pointer"
                       >
-                        Cấu hình ({(block.content.rightBanners || []).length}/2)
+                        Cấu hình ({(safeContent.rightBanners || []).length}/2)
                       </button>
                     </div>
 
@@ -2415,7 +2478,7 @@
                       <span className="font-semibold text-gray-700">Hiển thị MegaMenu trái</span>
                       <input
                         type="checkbox"
-                        checked={block.content.showMegaMenu !== false}
+                        checked={safeContent.showMegaMenu !== false}
                         onChange={(e) => updateContent({ showMegaMenu: e.target.checked })}
                         className="w-4 h-4 accent-indigo-600"
                       />
@@ -2423,14 +2486,14 @@
 
                     <div>
                       <label className="block font-semibold text-gray-700 mb-1">
-                        Tốc độ trượt (s): <span className="text-indigo-600">{block.content.slideSpeed || 3}s</span>
+                        Tốc độ trượt (s): <span className="text-indigo-600">{safeContent.slideSpeed || 3}s</span>
                       </label>
                       <input
                         type="range"
                         min="0.5"
                         max="8"
                         step="0.5"
-                        value={block.content.slideSpeed || 3}
+                        value={safeContent.slideSpeed || 3}
                         onChange={(e) => updateContent({ slideSpeed: Number(e.target.value) })}
                         className="w-full accent-indigo-600"
                       />
@@ -2805,32 +2868,43 @@
             {/* TAB KIỂU (Mục I.1 trang 6, II.2.6 trang 48) */}
             {activeTab === 'style' && (
               <div className="space-y-4">
-                {'titleColor' in style && (
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-700">Màu tiêu đề</span>
-                    <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
-                      <input type="color" value={style.titleColor || '#1b1d29'} onChange={(e) => updateStyle({ titleColor: e.target.value })} className="w-5 h-5 border-0 cursor-pointer" />
-                      <span className="font-mono text-[11px]">{style.titleColor}</span>
-                    </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-gray-700">Màu tiêu đề</span>
+                  <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                    <input
+                      type="color"
+                      value={normalizeHexColor(style.titleColor, '#1b1d29')}
+                      onChange={(e) => updateStyle({ titleColor: e.target.value })}
+                      className="w-5 h-5 border-0 cursor-pointer"
+                    />
+                    <span className="font-mono text-[11px]">{normalizeHexColor(style.titleColor, '#1b1d29')}</span>
                   </div>
-                )}
+                </div>
 
-                {'viewAllColor' in style && (
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-700">Màu xem tất cả</span>
-                    <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
-                      <input type="color" value={style.viewAllColor || '#ffffff'} onChange={(e) => updateStyle({ viewAllColor: e.target.value })} className="w-5 h-5 border-0 cursor-pointer" />
-                      <span className="font-mono text-[11px]">{style.viewAllColor}</span>
-                    </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-gray-700">Màu xem tất cả</span>
+                  <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                    <input
+                      type="color"
+                      value={normalizeHexColor(style.viewAllColor, '#2563eb')}
+                      onChange={(e) => updateStyle({ viewAllColor: e.target.value })}
+                      className="w-5 h-5 border-0 cursor-pointer"
+                    />
+                    <span className="font-mono text-[11px]">{normalizeHexColor(style.viewAllColor, '#2563eb')}</span>
                   </div>
-                )}
+                </div>
 
-                {'activeTabColor' in style && (
+                {block.type === 'LISTING_TAB' && (
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-gray-700">Màu tab khi chọn</span>
                     <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
-                      <input type="color" value={style.activeTabColor || '#009688'} onChange={(e) => updateStyle({ activeTabColor: e.target.value })} className="w-5 h-5 border-0 cursor-pointer" />
-                      <span className="font-mono text-[11px]">{style.activeTabColor}</span>
+                      <input
+                        type="color"
+                        value={normalizeHexColor(style.activeTabColor, '#009688')}
+                        onChange={(e) => updateStyle({ activeTabColor: e.target.value })}
+                        className="w-5 h-5 border-0 cursor-pointer"
+                      />
+                      <span className="font-mono text-[11px]">{normalizeHexColor(style.activeTabColor, '#009688')}</span>
                     </div>
                   </div>
                 )}
@@ -2884,8 +2958,13 @@
                     <div className="flex items-center justify-between">
                       <span className="text-gray-600">Màu nền</span>
                       <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
-                        <input type="color" value={style.bgColor || '#ffffff'} onChange={(e) => updateStyle({ bgColor: e.target.value })} className="w-5 h-5 border-0 cursor-pointer" />
-                        <span className="font-mono text-[11px]">{style.bgColor || '#ffffff'}</span>
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.bgColor, '#ffffff')}
+                          onChange={(e) => updateStyle({ bgColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.bgColor, '#ffffff')}</span>
                       </div>
                     </div>
                   )}
@@ -4035,7 +4114,11 @@
     }
 
     const root = ReactDOM.createRoot(document.getElementById('app'));
-    root.render(<App />);
+    root.render(
+      <AppErrorBoundary>
+        <App />
+      </AppErrorBoundary>
+    );
   </script>
 </body>
 </html>
