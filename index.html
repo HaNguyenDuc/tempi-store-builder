@@ -2807,18 +2807,20 @@
               <a
                 href={stickyBanner.leftUrl || '#'}
                 onClick={(e) => { if (isBuilder) e.preventDefault(); }}
-                className="fixed left-3 top-36 z-20 hidden 2xl:block shadow-lg hover:scale-105 transition"
+                title={stickyBanner.leftAlt || 'Left Sticky Banner'}
+                className="fixed left-3 top-36 z-20 hidden xl:block shadow-lg hover:scale-105 transition"
                 style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
               >
-                <img src={stickyBanner.leftImage} alt="Left Sticky Banner" className="w-[120px] h-[270px] object-cover" />
+                <img src={stickyBanner.leftImage} alt={stickyBanner.leftAlt || 'Left Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
               </a>
               <a
                 href={stickyBanner.rightUrl || '#'}
                 onClick={(e) => { if (isBuilder) e.preventDefault(); }}
-                className="fixed right-3 top-36 z-20 hidden 2xl:block shadow-lg hover:scale-105 transition"
+                title={stickyBanner.rightAlt || 'Right Sticky Banner'}
+                className="fixed right-3 top-36 z-20 hidden xl:block shadow-lg hover:scale-105 transition"
                 style={{ borderRadius: `${stickyBanner.borderRadius || 8}px`, overflow: 'hidden' }}
               >
-                <img src={stickyBanner.rightImage} alt="Right Sticky Banner" className="w-[120px] h-[270px] object-cover" />
+                <img src={stickyBanner.rightImage} alt={stickyBanner.rightAlt || 'Right Sticky Banner'} className="w-[125px] h-[280px] object-cover" />
               </a>
             </>
           )}
@@ -5354,28 +5356,80 @@
                           className="w-4 h-4 accent-indigo-600"
                         />
                       </label>
-                      <ImageUploadBox
-                        label="Banner trái"
-                        recommendedSize="159 x 349 px"
-                        compact
-                        value={appState.stickyBanner.leftImage}
-                        onChange={(url) => commitStateChange((prev) => ({
-                          ...prev,
-                          stickyBanner: { ...prev.stickyBanner, leftImage: url }
-                        }))}
-                        onNotify={showNotify}
-                      />
-                      <ImageUploadBox
-                        label="Banner phải"
-                        recommendedSize="159 x 349 px"
-                        compact
-                        value={appState.stickyBanner.rightImage}
-                        onChange={(url) => commitStateChange((prev) => ({
-                          ...prev,
-                          stickyBanner: { ...prev.stickyBanner, rightImage: url }
-                        }))}
-                        onNotify={showNotify}
-                      />
+                      <div className="grid grid-cols-2 gap-2 pt-1 border-t border-gray-100">
+                        <div>
+                          <label className="block font-semibold text-gray-700 mb-1">Hiển thị khi cuộn (px)</label>
+                          <input
+                            type="number"
+                            value={appState.stickyBanner.triggerScrollPx ?? 150}
+                            onChange={(e) => commitStateChange((prev) => ({
+                              ...prev,
+                              stickyBanner: { ...prev.stickyBanner, triggerScrollPx: Number(e.target.value) }
+                            }))}
+                            className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold text-gray-700 mb-1">Bo góc (px)</label>
+                          <input
+                            type="number"
+                            value={appState.stickyBanner.borderRadius ?? 10}
+                            onChange={(e) => commitStateChange((prev) => ({
+                              ...prev,
+                              stickyBanner: { ...prev.stickyBanner, borderRadius: Number(e.target.value) }
+                            }))}
+                            className="w-full px-2.5 py-1.5 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+                        <div className="font-bold text-indigo-700">Cấu hình Banner trái</div>
+                        <ImageUploadBox
+                          label="Hình ảnh"
+                          recommendedSize="159 x 349 px"
+                          compact
+                          value={appState.stickyBanner.leftImage}
+                          onChange={(url) => commitStateChange((prev) => ({
+                            ...prev,
+                            stickyBanner: { ...prev.stickyBanner, leftImage: url }
+                          }))}
+                          onNotify={showNotify}
+                        />
+                        <input
+                          type="text"
+                          value={appState.stickyBanner.leftUrl || ''}
+                          onChange={(e) => commitStateChange((prev) => ({
+                            ...prev,
+                            stickyBanner: { ...prev.stickyBanner, leftUrl: e.target.value }
+                          }))}
+                          placeholder="Đường dẫn URL banner trái..."
+                          className="w-full px-2.5 py-1.5 border border-gray-300 rounded bg-white"
+                        />
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+                        <div className="font-bold text-indigo-700">Cấu hình Banner phải</div>
+                        <ImageUploadBox
+                          label="Hình ảnh"
+                          recommendedSize="159 x 349 px"
+                          compact
+                          value={appState.stickyBanner.rightImage}
+                          onChange={(url) => commitStateChange((prev) => ({
+                            ...prev,
+                            stickyBanner: { ...prev.stickyBanner, rightImage: url }
+                          }))}
+                          onNotify={showNotify}
+                        />
+                        <input
+                          type="text"
+                          value={appState.stickyBanner.rightUrl || ''}
+                          onChange={(e) => commitStateChange((prev) => ({
+                            ...prev,
+                            stickyBanner: { ...prev.stickyBanner, rightUrl: e.target.value }
+                          }))}
+                          placeholder="Đường dẫn URL banner phải..."
+                          className="w-full px-2.5 py-1.5 border border-gray-300 rounded bg-white"
+                        />
+                      </div>
                     </div>
                   )}
 
