@@ -544,11 +544,17 @@
           hideOnDesktop: false,
           style: {
             titleColor: '#1b1d29',
+            voucherTitleColor: '#1b1d29',
+            desc1Color: '#4b5563',
+            desc2Color: '#9ca3af',
+            linkColor: '#2563eb',
             viewAllColor: '#2563eb',
             bgColor: '#ffffff',
+            cardBgColor: '#eff6ff',
             btnColor: '#2563eb',
             btnTextColor: '#ffffff',
             borderRadius: 12,
+            maxWidth: 1232,
             marginTop: 0,
             marginBottom: 16,
             paddingX: 16
@@ -557,10 +563,10 @@
             title: 'VOUCHER KHUYẾN MÃI',
             viewAllUrl: '/voucher',
             vouchers: [
-              { id: 'v1', code: 'DEMO3', title: 'Giảm 30.000₫', desc1: 'Đơn tối thiểu 300k', desc2: 'HSD: 20/06/2026', linkText: 'Điều kiện áp dụng', showSaveBtn: true },
-              { id: 'v2', code: 'DEMO1', title: 'E-VOUCHER 20K', desc1: 'Áp dụng ngành hàng tiêu dùng', desc2: 'HSD: 25/06/2026', linkText: 'Điều kiện áp dụng', showSaveBtn: true },
-              { id: 'v3', code: 'TECH500', title: 'Giảm 500.000₫', desc1: 'Cho Laptop & Màn hình', desc2: 'Số lượng có hạn', linkText: 'Điều kiện áp dụng', showSaveBtn: true },
-              { id: 'v4', code: 'FREESHIP', title: 'E-VOUCHER 10K', desc1: 'Miễn phí vận chuyển', desc2: 'Luôn hiển thị', linkText: 'Điều kiện áp dụng', showSaveBtn: true }
+              { id: 'v1', code: 'DEMO3', img: '', productUrl: '/c/laptop', title: 'Giảm 30.000₫', desc1: 'Đơn tối thiểu 300k', desc2: 'HSD: 20/06/2026', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien-voucher', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1001","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' },
+              { id: 'v2', code: 'DEMO1', img: '', productUrl: '/c/fmcg', title: 'E-VOUCHER 20K', desc1: 'Áp dụng ngành hàng tiêu dùng', desc2: 'HSD: 25/06/2026', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien-voucher', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1002","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' },
+              { id: 'v3', code: 'TECH500', img: '', productUrl: '/c/laptop', title: 'Giảm 500.000₫', desc1: 'Cho Laptop & Màn hình', desc2: 'Số lượng có hạn', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien-voucher', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1003","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' },
+              { id: 'v4', code: 'FREESHIP', img: '', productUrl: '/c/all', title: 'E-VOUCHER 10K', desc1: 'Miễn phí vận chuyển', desc2: 'Luôn hiển thị', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien-voucher', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1004","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' }
             ]
           }
         },
@@ -788,13 +794,23 @@
           return {
             id, type, name: 'Voucher (New)', componentCode: 'voucher-' + Date.now().toString().slice(-4),
             visible: true, hideOnMobile: false, hideOnDesktop: false,
-            style: { ...baseStyle, btnColor: '#2563eb', btnTextColor: '#ffffff' },
+            style: {
+              ...baseStyle,
+              voucherTitleColor: '#1b1d29',
+              desc1Color: '#4b5563',
+              desc2Color: '#9ca3af',
+              linkColor: '#2563eb',
+              cardBgColor: '#eff6ff',
+              btnColor: '#2563eb',
+              btnTextColor: '#ffffff',
+              maxWidth: 1232
+            },
             content: {
               title: 'VOUCHER KHUYẾN MÃI',
               viewAllUrl: '/voucher',
               vouchers: [
-                { id: 'nv1', code: 'SALE50K', title: 'Giảm 50.000₫', desc1: 'Cho đơn từ 499k', desc2: 'HSD: 30/12/2026', linkText: 'Điều kiện áp dụng', showSaveBtn: true },
-                { id: 'nv2', code: 'NEW100K', title: 'Giảm 100.000₫', desc1: 'Khách hàng mới', desc2: 'HSD: 30/12/2026', linkText: 'Điều kiện áp dụng', showSaveBtn: true }
+                { id: 'nv1', code: 'SALE50K', img: '', productUrl: '/c/all', title: 'Giảm 50.000₫', desc1: 'Cho đơn từ 499k', desc2: 'HSD: 30/12/2026', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1001","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' },
+                { id: 'nv2', code: 'NEW100K', img: '', productUrl: '/c/all', title: 'Giảm 100.000₫', desc1: 'Khách hàng mới', desc2: 'HSD: 30/12/2026', linkText: 'Điều kiện áp dụng', linkUrl: '/dieu-kien', showSaveBtn: true, startTime: '', endTime: '', apiMethod: 'POST', apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer', apiKey: '6FC7020DA2284E9DE903513F633782FA', apiJson: '{"campaignId":"1002","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}' }
               ]
             }
           };
@@ -1889,34 +1905,79 @@
 
       // 9. VOUCHER
       if (type === 'VOUCHER') {
+        const allVouchers = content.vouchers || [];
+        const nowMs = Date.now();
+        // Trên Trang Live: chỉ hiển thị voucher có Thời gian bắt đầu <= Hiện tại <= Thời gian kết thúc
+        // Trên Builder: luôn hiển thị đầy đủ để chỉnh sửa
+        const visibleVouchers = isBuilder
+          ? allVouchers
+          : allVouchers.filter((v) => {
+              const startOk = !v.startTime || new Date(v.startTime).getTime() <= nowMs;
+              const endOk = !v.endTime || new Date(v.endTime).getTime() >= nowMs;
+              return startOk && endOk;
+            });
+
+        if (!isBuilder && visibleVouchers.length === 0) return null;
+
+        const maxW = Math.min(1600, Math.max(1232, Number(style.maxWidth) || 1232));
+
         return (
-          <div id={block.componentCode} style={wrapperStyle}>
+          <div id={block.componentCode} style={{ ...wrapperStyle, maxWidth: isMobile ? '100%' : `${maxW}px`, marginLeft: 'auto', marginRight: 'auto' }}>
             <div style={cardBoxStyle} className="p-4 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-3">
                 <h3 style={{ color: style.titleColor || '#1b1d29' }} className="text-base font-bold uppercase">
                   {content.title}
                 </h3>
-                <span style={{ color: style.viewAllColor || '#2563eb' }} className="text-xs font-semibold cursor-pointer hover:underline">
-                  Xem tất cả &gt;
-                </span>
+                {content.viewAllUrl && (
+                  <span
+                    onClick={() => handleItemClick({ eventType: 'url', eventValue: content.viewAllUrl })}
+                    style={{ color: style.viewAllColor || '#2563eb' }}
+                    className="text-xs font-semibold cursor-pointer hover:underline"
+                  >
+                    Xem tất cả &gt;
+                  </span>
+                )}
               </div>
               <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-4'} gap-3`}>
-                {(content.vouchers || []).map((v) => {
+                {visibleVouchers.map((v) => {
                   const isSaved = savedVoucherIds.includes(v.id);
                   return (
-                    <div key={v.id} className="flex rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50/70 to-white overflow-hidden shadow-2xs">
-                      <div className="w-20 bg-blue-600 text-white flex flex-col items-center justify-center p-2 text-center border-r border-dashed border-white">
-                        <span className="text-[10px] font-bold uppercase opacity-90">E-VOUCHER</span>
-                        <span className="text-xs font-extrabold mt-0.5">{v.code}</span>
+                    <div
+                      key={v.id}
+                      style={{
+                        backgroundColor: style.cardBgColor || '#eff6ff',
+                        borderRadius: `${style.borderRadius ?? 12}px`
+                      }}
+                      className="flex border border-blue-100 overflow-hidden shadow-2xs"
+                    >
+                      <div
+                        onClick={() => handleItemClick({ eventType: 'url', eventValue: v.productUrl || '#' })}
+                        title={v.productUrl ? `Mở danh sách sản phẩm: ${v.productUrl}` : 'Hình ảnh Voucher'}
+                        className="w-24 bg-blue-600 text-white flex flex-col items-center justify-center text-center border-r border-dashed border-white shrink-0 cursor-pointer overflow-hidden"
+                      >
+                        {v.img ? (
+                          <img src={v.img} alt={v.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="p-2">
+                            <span className="block text-[10px] font-bold uppercase opacity-90">E-VOUCHER</span>
+                            <span className="block text-xs font-extrabold mt-0.5">{v.code}</span>
+                          </div>
+                        )}
                       </div>
-                      <div className="flex-1 p-2.5 flex flex-col justify-between">
+                      <div className="flex-1 p-2.5 flex flex-col justify-between bg-white/80">
                         <div>
-                          <div className="text-sm font-bold text-gray-900">{v.title}</div>
-                          <div className="text-[11px] text-gray-600">{v.desc1}</div>
-                          <div className="text-[10px] text-gray-400 mt-0.5">{v.desc2}</div>
+                          <div style={{ color: style.voucherTitleColor || '#1b1d29' }} className="text-sm font-bold">{v.title}</div>
+                          <div style={{ color: style.desc1Color || '#4b5563' }} className="text-[11px]">{v.desc1}</div>
+                          <div style={{ color: style.desc2Color || '#9ca3af' }} className="text-[10px] mt-0.5">{v.desc2}</div>
                         </div>
                         <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-gray-100">
-                          <span className="text-[11px] text-blue-600 underline cursor-pointer">{v.linkText}</span>
+                          <span
+                            onClick={() => handleItemClick({ eventType: 'url', eventValue: v.linkUrl || '#' })}
+                            style={{ color: style.linkColor || '#2563eb' }}
+                            className="text-[11px] underline cursor-pointer truncate max-w-[110px]"
+                          >
+                            {v.linkText}
+                          </span>
                           {v.showSaveBtn && (
                             <button
                               type="button"
@@ -1925,7 +1986,7 @@
                                 backgroundColor: isSaved ? '#e5e7eb' : (style.btnColor || '#2563eb'),
                                 color: isSaved ? '#4b5563' : (style.btnTextColor || '#ffffff')
                               }}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition"
+                              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition shrink-0 cursor-pointer"
                             >
                               {isSaved ? 'Đã lưu' : 'Lưu'}
                             </button>
@@ -3102,20 +3163,29 @@
     function RightBlockInspector({ block, onChangeBlock, onClose, onNotify }) {
       const [activeTab, setActiveTab] = useState('content');
       const [imgModalConfig, setImgModalConfig] = useState(null);
+      const [voucherApiIdx, setVoucherApiIdx] = useState(null);
 
       if (!block) return null;
 
       const safeContent = block.content || {};
       const style = {
         titleColor: '#1b1d29',
+        voucherTitleColor: '#1b1d29',
+        desc1Color: '#4b5563',
+        desc2Color: '#9ca3af',
+        linkColor: '#2563eb',
         viewAllColor: '#2563eb',
         textColor: '#333333',
         activeTabColor: '#009688',
         bgMode: 'color',
         bgColor: '#ffffff',
+        cardBgColor: '#eff6ff',
+        btnColor: '#2563eb',
+        btnTextColor: '#ffffff',
         bgImage: '',
         overlayOpacity: 0,
         borderRadius: 12,
+        maxWidth: 1232,
         marginTop: 0,
         marginBottom: 16,
         paddingX: 0,
@@ -3429,60 +3499,188 @@
                   </div>
                 )}
 
-                {/* VOUCHER */}
+                {/* VOUCHER (ĐẦY ĐỦ: IMPORT ẢNH, HSD, TEXT LINK, DANH SÁCH SP, THỜI GIAN HIỂN THỊ, LIÊN KẾT API) */}
                 {block.type === 'VOUCHER' && (
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-gray-700">Danh sách Voucher</span>
+                      <span className="font-semibold text-gray-700">Danh sách Voucher ({(safeContent.vouchers || []).length})</span>
                       <button
                         type="button"
                         onClick={() => updateContent({
                           vouchers: [...(safeContent.vouchers || []), {
-                            id: 'v-' + Date.now(), code: 'SALE30K', title: 'Giảm 30.000₫',
-                            desc1: 'Đơn tối thiểu 300k', desc2: 'HSD: 31/12/2026', linkText: 'Điều kiện áp dụng', showSaveBtn: true
+                            id: 'v-' + Date.now(),
+                            code: 'SALE30K',
+                            img: '',
+                            productUrl: '/c/all',
+                            title: 'Giảm 30.000₫',
+                            desc1: 'Đơn tối thiểu 300k',
+                            desc2: 'HSD: 31/12/2026',
+                            linkText: 'Điều kiện áp dụng',
+                            linkUrl: '/dieu-kien-voucher',
+                            showSaveBtn: true,
+                            startTime: '',
+                            endTime: '',
+                            apiMethod: 'POST',
+                            apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer',
+                            apiKey: '6FC7020DA2284E9DE903513F633782FA',
+                            apiJson: '{"campaignId":"x","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}'
                           }]
                         })}
-                        className="text-indigo-600 font-bold hover:underline"
+                        className="text-indigo-600 font-bold hover:underline cursor-pointer"
                       >
                         + Thêm phần tử
                       </button>
                     </div>
-                    {(safeContent.vouchers || []).map((v, idx) => (
-                      <div key={v.id} className="p-2.5 rounded-xl border border-gray-200 bg-gray-50 space-y-1.5">
-                        <div className="flex justify-between">
-                          <span className="font-bold text-blue-600">Voucher #{idx + 1}</span>
-                          <button
-                            type="button"
-                            onClick={() => updateContent({ vouchers: safeContent.vouchers.filter((x) => x.id !== v.id) })}
-                            className="text-red-500"
-                          >
-                            Xóa
-                          </button>
+                    {(safeContent.vouchers || []).map((v, idx) => {
+                      const updateV = (patch) => {
+                        const next = [...safeContent.vouchers];
+                        next[idx] = { ...v, ...patch };
+                        updateContent({ vouchers: next });
+                      };
+                      return (
+                        <div key={v.id} className="p-3 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+                          <div className="flex justify-between items-center border-b border-gray-200 pb-1.5">
+                            <span className="font-bold text-indigo-700">Voucher #{idx + 1}</span>
+                            <button
+                              type="button"
+                              onClick={() => updateContent({ vouchers: safeContent.vouchers.filter((x) => x.id !== v.id) })}
+                              className="text-red-500 hover:underline text-[11px]"
+                            >
+                              Xóa
+                            </button>
+                          </div>
+
+                          {/* Import hình ảnh cho Voucher */}
+                          <ImageUploadBox
+                            label="Hình ảnh Voucher (Tùy chọn)"
+                            recommendedSize="100 x 120 px"
+                            compact
+                            value={v.img || ''}
+                            onChange={(url) => updateV({ img: url })}
+                            onNotify={onNotify}
+                          />
+
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Mã Voucher</label>
+                              <input
+                                type="text"
+                                value={v.code || ''}
+                                onChange={(e) => updateV({ code: e.target.value })}
+                                className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                                placeholder="VD: DEMO3"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Tiêu đề quyền lợi</label>
+                              <input
+                                type="text"
+                                value={v.title}
+                                onChange={(e) => updateV({ title: e.target.value })}
+                                className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                                placeholder="Giảm 30.000₫"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Mô tả 1 (Điều kiện đơn tối thiểu)</label>
+                            <input
+                              type="text"
+                              value={v.desc1}
+                              onChange={(e) => updateV({ desc1: e.target.value })}
+                              className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                              placeholder="Đơn tối thiểu 300k"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Mô tả 2 (Hiệu lực / HSD)</label>
+                            <input
+                              type="text"
+                              value={v.desc2}
+                              onChange={(e) => updateV({ desc2: e.target.value })}
+                              className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                              placeholder="VD: HSD: 20/06/2026 hoặc Số lượng có hạn"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Tiêu đề text link</label>
+                              <input
+                                type="text"
+                                value={v.linkText || ''}
+                                onChange={(e) => updateV({ linkText: e.target.value })}
+                                className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                                placeholder="Điều kiện áp dụng"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Cấu hình text link (URL)</label>
+                              <input
+                                type="text"
+                                value={v.linkUrl || ''}
+                                onChange={(e) => updateV({ linkUrl: e.target.value })}
+                                className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                                placeholder="/dieu-kien-voucher"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Cấu hình danh sách sản phẩm (Click vào ảnh)</label>
+                            <input
+                              type="text"
+                              value={v.productUrl || ''}
+                              onChange={(e) => updateV({ productUrl: e.target.value })}
+                              className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
+                              placeholder="/c/danh-sach-san-pham"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-gray-200">
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Thời gian bắt đầu</label>
+                              <input
+                                type="datetime-local"
+                                value={v.startTime || ''}
+                                onChange={(e) => updateV({ startTime: e.target.value })}
+                                className="w-full px-1.5 py-1 border border-gray-300 rounded bg-white text-[10px]"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-semibold text-gray-600 mb-0.5">Thời gian kết thúc</label>
+                              <input
+                                type="datetime-local"
+                                value={v.endTime || ''}
+                                onChange={(e) => updateV({ endTime: e.target.value })}
+                                className="w-full px-1.5 py-1 border border-gray-300 rounded bg-white text-[10px]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-1.5 border-t border-gray-200">
+                            <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={v.showSaveBtn !== false}
+                                onChange={(e) => updateV({ showSaveBtn: e.target.checked })}
+                                className="accent-indigo-600"
+                              />
+                              <span>Nút Lưu mã</span>
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => setVoucherApiIdx(idx)}
+                              className="px-2.5 py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-[11px] flex items-center gap-1 cursor-pointer"
+                            >
+                              <i className="fa-solid fa-pen-to-square"></i> Liên kết API
+                            </button>
+                          </div>
                         </div>
-                        <input
-                          type="text"
-                          value={v.title}
-                          onChange={(e) => {
-                            const next = [...safeContent.vouchers];
-                            next[idx] = { ...v, title: e.target.value };
-                            updateContent({ vouchers: next });
-                          }}
-                          className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
-                          placeholder="Tiêu đề quyền lợi"
-                        />
-                        <input
-                          type="text"
-                          value={v.desc1}
-                          onChange={(e) => {
-                            const next = [...safeContent.vouchers];
-                            next[idx] = { ...v, desc1: e.target.value };
-                            updateContent({ vouchers: next });
-                          }}
-                          className="w-full px-2 py-1 border border-gray-300 rounded bg-white"
-                          placeholder="Mô tả 1"
-                        />
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
 
@@ -4245,12 +4443,12 @@
               </>
             )}
 
-            {/* TAB KIỂU (Mục I.1 trang 6, II.2.6 trang 48) */}
+            {/* TAB KIỂU (Mục I.1 trang 6, II.2.6 trang 48 & II.2.18 Voucher) */}
             {activeTab === 'style' && (
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {block.type !== 'HERO_BANNER' && block.type !== 'HERO_BANNER_2' && (
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-700">Màu tiêu đề</span>
+                    <span className="font-semibold text-gray-700">{block.type === 'VOUCHER' ? 'Màu tiêu đề khối' : 'Màu tiêu đề'}</span>
                     <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
                       <input
                         type="color"
@@ -4261,6 +4459,101 @@
                       <span className="font-mono text-[11px]">{normalizeHexColor(style.titleColor, '#1b1d29')}</span>
                     </div>
                   </div>
+                )}
+
+                {block.type === 'VOUCHER' && (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu tiêu đề (Voucher)</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.voucherTitleColor, '#1b1d29')}
+                          onChange={(e) => updateStyle({ voucherTitleColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.voucherTitleColor, '#1b1d29')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu mô tả 1</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.desc1Color, '#4b5563')}
+                          onChange={(e) => updateStyle({ desc1Color: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.desc1Color, '#4b5563')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu mô tả 2</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.desc2Color, '#9ca3af')}
+                          onChange={(e) => updateStyle({ desc2Color: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.desc2Color, '#9ca3af')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu nút bấm (Lưu)</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.btnColor, '#2563eb')}
+                          onChange={(e) => updateStyle({ btnColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.btnColor, '#2563eb')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu text nút bấm</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.btnTextColor, '#ffffff')}
+                          onChange={(e) => updateStyle({ btnTextColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.btnTextColor, '#ffffff')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu text link</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.linkColor, '#2563eb')}
+                          onChange={(e) => updateStyle({ linkColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.linkColor, '#2563eb')}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-gray-700">Màu nền thẻ Voucher</span>
+                      <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1">
+                        <input
+                          type="color"
+                          value={normalizeHexColor(style.cardBgColor, '#eff6ff')}
+                          onChange={(e) => updateStyle({ cardBgColor: e.target.value })}
+                          className="w-5 h-5 border-0 cursor-pointer"
+                        />
+                        <span className="font-mono text-[11px]">{normalizeHexColor(style.cardBgColor, '#eff6ff')}</span>
+                      </div>
+                    </div>
+                  </>
                 )}
 
                 {['MENU', 'MENU_2_LINE', 'BANNER_SLIDER_2', 'RECOMMENDED_CATEGORY'].includes(block.type) && (
@@ -4311,7 +4604,7 @@
                 {/* Nền: Màu sắc | Hình ảnh */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-semibold text-gray-700">Nền</span>
+                    <span className="font-semibold text-gray-700">{block.type === 'VOUCHER' ? 'Màu nền khối' : 'Nền'}</span>
                     <div className="inline-flex rounded-lg border border-gray-300 overflow-hidden">
                       <button
                         type="button"
@@ -4380,6 +4673,23 @@
                     className="w-full accent-indigo-600"
                   />
                 </div>
+
+                {block.type === 'VOUCHER' && (
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-semibold text-gray-700">Chiều rộng tối đa (Desktop)</span>
+                      <span className="text-[10px] text-gray-400">Min: 1232 — Max: 1600 px</span>
+                    </div>
+                    <input
+                      type="number"
+                      min="1232"
+                      max="1600"
+                      value={style.maxWidth ?? 1232}
+                      onChange={(e) => updateStyle({ maxWidth: Number(e.target.value) })}
+                      className="w-full px-3 py-1.5 border border-gray-300 rounded-lg"
+                    />
+                  </div>
+                )}
               </div>
             )}
 
@@ -4469,6 +4779,136 @@
               onNotify={onNotify}
             />
           )}
+
+          {/* Popup Liên kết API gán mã Voucher (CDP Campaign API) */}
+          {voucherApiIdx !== null && safeContent.vouchers?.[voucherApiIdx] && (() => {
+            const vItem = safeContent.vouchers[voucherApiIdx];
+            const updateVApi = (patch) => {
+              const next = [...safeContent.vouchers];
+              next[voucherApiIdx] = { ...vItem, ...patch };
+              updateContent({ vouchers: next });
+            };
+            return (
+              <div className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-5 space-y-3.5 max-h-[90vh] overflow-y-auto text-xs">
+                  <div className="flex items-center justify-between border-b border-gray-200 pb-2.5">
+                    <h4 className="font-bold text-sm text-gray-900">Liên kết API gán mã — Voucher #{voucherApiIdx + 1}</h4>
+                    <button type="button" onClick={() => setVoucherApiIdx(null)} className="text-gray-400 hover:text-gray-700">
+                      <i className="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+
+                  {/* Nút điền nhanh Môi trường Test / Live */}
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold text-gray-600">Chọn nhanh môi trường:</span>
+                    <button
+                      type="button"
+                      onClick={() => updateVApi({
+                        apiMethod: 'POST',
+                        apiUrl: 'https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer',
+                        apiKey: '6FC7020DA2284E9DE903513F633782FA'
+                      })}
+                      className="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold"
+                    >
+                      MT Test (Staging)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateVApi({
+                        apiMethod: 'POST',
+                        apiUrl: 'https://mkt-gateway.tekoapis.com/v1/campaigns/assign-customer',
+                        apiKey: '01E9EB1685C06A0418BC5AA24D99AAF8'
+                      })}
+                      className="px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold"
+                    >
+                      MT Live (Production)
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2">
+                    <div>
+                      <label className="block font-semibold text-gray-700 mb-1">Method</label>
+                      <select
+                        value={vItem.apiMethod || 'POST'}
+                        onChange={(e) => updateVApi({ apiMethod: e.target.value })}
+                        className="w-full px-2 py-2 border border-gray-300 rounded-lg bg-white font-bold"
+                      >
+                        <option value="POST">POST</option>
+                        <option value="GET">GET</option>
+                      </select>
+                    </div>
+                    <div className="col-span-3">
+                      <label className="block font-semibold text-gray-700 mb-1">Cấu hình API URL</label>
+                      <input
+                        type="text"
+                        value={vItem.apiUrl || ''}
+                        onChange={(e) => updateVApi({ apiUrl: e.target.value })}
+                        placeholder="https://mkt-gateway.stag.tekoapis.net/v1/campaigns/assign-customer"
+                        className="w-full px-2.5 py-2 border border-gray-300 rounded-lg font-mono text-[11px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-gray-50 border border-gray-200 space-y-2">
+                    <div className="font-bold text-gray-800">Headers</div>
+                    <div className="grid grid-cols-3 gap-2 items-center">
+                      <span className="font-mono text-[11px] text-gray-600">Content-Type</span>
+                      <input type="text" readOnly value="application/json" className="col-span-2 px-2 py-1 border border-gray-200 rounded bg-gray-100 font-mono text-[11px]" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 items-center">
+                      <span className="font-mono text-[11px] text-gray-600">X-API-KEY</span>
+                      <input
+                        type="text"
+                        value={vItem.apiKey || ''}
+                        onChange={(e) => updateVApi({ apiKey: e.target.value })}
+                        className="col-span-2 px-2 py-1 border border-gray-300 rounded bg-white font-mono text-[11px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-bold text-gray-800">Body JSON (Thay x = Campaign ID từ CDP)</span>
+                      <button
+                        type="button"
+                        onClick={() => updateVApi({
+                          apiJson: '{"campaignId":"x","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}'
+                        })}
+                        className="text-indigo-600 font-semibold hover:underline"
+                      >
+                        Đặt lại mẫu chuẩn
+                      </button>
+                    </div>
+                    <textarea
+                      rows="3"
+                      value={vItem.apiJson || '{"campaignId":"x","phoneNumber":"{{phoneNumber}}","distributionPartnerUserId":"1"}'}
+                      onChange={(e) => updateVApi({ apiJson: e.target.value })}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono text-[11px] bg-gray-900 text-emerald-300"
+                    />
+                  </div>
+
+                  <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-100 text-[11px] text-blue-900 space-y-1">
+                    <div className="font-bold">Hướng dẫn lấy Campaign ID:</div>
+                    <div>• <b>B1:</b> Vào Quản lý khuyến mãi &rarr; tạo CTKM loại KM coupon cho đơn hàng/sản phẩm.</div>
+                    <div>• <b>B2:</b> Vào Chiến dịch CDP &rarr; tạo chương trình thu thập voucher (cấu hình Điều kiện tương tác & Voucher được tặng) &rarr; lấy mã Campaign ID thay vào chữ <code>x</code>.</div>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setVoucherApiIdx(null);
+                        if (onNotify) onNotify('Đã lưu cấu hình liên kết API gán mã Voucher!');
+                      }}
+                      className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+                    >
+                      Xác nhận & Lưu
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </aside>
       );
     }
@@ -4794,7 +5234,7 @@
                 onSaveVoucher={(v) => {
                   if (!savedVoucherIds.includes(v.id)) {
                     setSavedVoucherIds([...savedVoucherIds, v.id]);
-                    showNotify(`Đã lưu mã voucher ${v.code} vào ví!`);
+                    showNotify(`Đã gọi API gán mã & lưu voucher ${v.code} vào ví!`);
                   }
                 }}
                 recentProducts={recentProducts}
@@ -5613,7 +6053,7 @@
                       onSaveVoucher={(v) => {
                         if (!savedVoucherIds.includes(v.id)) {
                           setSavedVoucherIds([...savedVoucherIds, v.id]);
-                          showNotify(`Đã lưu voucher ${v.code} trên Trang Live!`);
+                          showNotify(`Đã gọi API gán mã & lưu voucher ${v.code} trên Trang Live!`);
                         }
                       }}
                       recentProducts={recentProducts}
